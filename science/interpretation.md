@@ -1,6 +1,6 @@
 # Why phase information fixes the controller size
 
-The [resource law](model.md) assigns one leading half-logarithmic coherence requirement to each independent active energy frequency. It follows from a connection between exact conservation, the information contained in a phase reference, and the precision with which a finite quantum packet can tolerate energy shifts.
+The [resource law](model.md) assigns one half-logarithmic coherence requirement to each independent active energy frequency. It follows from a connection between exact conservation, the information contained in a phase reference, and the precision with which a finite quantum packet can tolerate energy shifts.
 
 ## Conservation exposes the information stored by the battery
 
@@ -39,10 +39,10 @@ The coherence converse optimizes over arbitrary finite mixed battery states. It 
 ```math
 C_{\min}^{(e)}(\varepsilon)
 =\frac{r_U}{2}\log_2(1/\varepsilon)
-+O_{H,U}(\log\log(1/\varepsilon)).
++O_{H,U}(1).
 ```
 
-Since entropic coherence is bounded by the logarithm of the battery dimension, the same argument fixes the minimum-dimension exponent. The matching statement is at the level of that exponent; the proved dimension bounds retain logarithmic factors.
+Since entropic coherence is bounded by the logarithm of the battery dimension, the same argument gives $`D_{\min}^{(e)}=\Theta_{H,U}(\varepsilon^{-r_U/2})`$. The converse uses the coarse readouts to localize the gate even when a finer estimate fails. For each coarser tolerance, the probability of exceeding it decreases fast enough to keep the total conditional label entropy bounded.
 
 The construction's mean energy grows as $`O_{H,U}(\varepsilon^{-1/2})`$ for every fixed rank. Higher rank instead raises the number of distinct energy combinations within the available range. Thus a scalar mean-energy budget does not describe the controller's full coherent-information requirement. The qutrit examples show this distinction with one and two active frequencies.
 
@@ -54,4 +54,4 @@ The main theorem fixes the gate and exact spectrum before decreasing the error. 
 
 The energy-conserving interaction is otherwise unrestricted. There is no bounded interaction time, locality, or computational-efficiency requirement, and the supplied spectrum is known exactly. A controller architecture with a fixed spectral density or restricted couplings is a smaller optimization class and may have a larger cost. The present construction answers the unrestricted finite-controller existence question under exact conservation.
 
-The closest entropic-coherence work already establishes necessity and the qubit endpoint. The present account combines a converse valid for arbitrary mixed finite batteries with an explicit construction for general active spectra, producing a complete leading resource law. The [attribution map](../references/RELATED_WORK.md) separates that conclusion from the known asymmetry, programming, recycling, estimation, and sine-packet ingredients.
+The closest entropic-coherence work already establishes necessity and the qubit endpoint. The present account combines a converse valid for arbitrary mixed finite batteries with an explicit construction for general active spectra, giving sharp coherence and dimension scaling. The [attribution map](../references/RELATED_WORK.md) separates that conclusion from the known asymmetry, programming, recycling, estimation, and sine-packet ingredients.

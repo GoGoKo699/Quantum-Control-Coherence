@@ -8,7 +8,7 @@ Fix a finite-dimensional system Hamiltonian $`H=\sum_E E\Pi_E`$ and a target uni
 
 This construction supplies a finite battery with nonnegative energies. It implements every fixed $`H,U`$ with both worst-case reference-assisted infidelity and diamond distance of order $`L^{-2}`$, using $`O_{H,U}(L^{r_U})`$ battery levels and mean energy $`O_{H,U}(L)`$. Constants may depend on the fixed gate and spectrum. All logarithms are base two.
 
-The conserving shift construction follows the reference-frame approach developed in [Åberg (2014)](../references/RELATED_WORK.md#aberg2014) and the finite battery methods of [Chiribella, Yang, and Renner (2021)](../references/RELATED_WORK.md#chiribella2021). Finite reference systems for arbitrary finite spectra already exist by [Popescu et al. (2018)](../references/RELATED_WORK.md#popescu2018). The construction here realizes the matching entropy and dimension exponents on the gate's active transition lattice, including boundaries and degenerate system energies. The arbitrary-spectrum resource question is discussed by [Castellano et al. (2026)](../references/RELATED_WORK.md#castellano2026).
+The conserving shift construction follows the reference-frame approach developed in [Åberg (2014)](../references/RELATED_WORK.md#aberg2014) and the finite battery methods of [Chiribella, Yang, and Renner (2021)](../references/RELATED_WORK.md#chiribella2021). Finite reference systems for arbitrary finite spectra already exist by [Popescu et al. (2018)](../references/RELATED_WORK.md#popescu2018). The construction here realizes the matching coherence and dimension upper bounds on the gate's active transition lattice, including boundaries and degenerate system energies. The arbitrary-spectrum resource question is discussed by [Castellano et al. (2026)](../references/RELATED_WORK.md#castellano2026).
 
 ## Statement
 
@@ -276,13 +276,18 @@ C(\beta_{L_e},H_B)&\le\frac r2\log(1/\varepsilon)+O_{H,U}(1),\\
 \end{aligned}
 ```
 
-Combining these upper bounds with the entropy converse fixes the **leading exponent** of the minimum finite battery dimension:
+Combining these upper bounds with the [coherence converse](coherence_converse.md#6-sharp-resource-bounds) gives
 
 ```math
-D_{\min}^{(e)}(\varepsilon)=\varepsilon^{-r/2+o(1)}.
+\begin{aligned}
+C_{\min}^{(e)}(\varepsilon)
+&=\frac{r}{2}\log_2(1/\varepsilon)+O_{H,U}(1),\\
+D_{\min}^{(e)}(\varepsilon)
+&=\Theta_{H,U}(\varepsilon^{-r/2}).
+\end{aligned}
 ```
 
-The converse carries logarithmic corrections. It does not establish a matching constant-factor statement $`D_{\min}^{(e)}=\Theta(\varepsilon^{-r/2})`$. The energy upper bound is an achievable scaling, not a separate optimal-energy theorem.
+The energy upper bound is an achievable scaling, not a separate optimal-energy theorem.
 
 The construction assumes exact conservation and a fixed exact spectrum. Rational approximants can require very large integer coordinates, padding, and constants. These formulas do not assert a uniform discontinuity at finite experimental accuracy, bounded preparation time, robustness to detuning, or a simultaneous large-system limit.
 

@@ -8,17 +8,14 @@ The [model](model.md) defines the implementation channel $`\mathcal E_\beta`$, t
 \epsilon_F(\mathcal E_\beta,\mathcal U)\le\varepsilon.
 ```
 
-For $`r=r_U\ge1`$, we obtain
+For $`r=r_U\ge1`$ and sufficiently small $`\varepsilon`$, we obtain
 
 ```math
-C(\beta,H_B)
-\ge
-\frac r2\log\frac1\varepsilon
--\frac{3r}{2}\log\log\frac1\varepsilon
--O_{H,U}(1).
+C(\beta,H_B)\ge
+\frac r2\log\frac1\varepsilon-O_{H,U}(1).
 ```
 
-The proof has three ingredients. Covariance makes the time-translated battery states programs for the gate's time orbit. A known recycling result lets one battery emulate several parallel uses of the programmed gate. A known estimation protocol distinguishes a sufficiently large finite packing of those gates. The resulting information must fit within the battery's entropic coherence.
+Covariance turns a time-translated battery into a program for a gate on the same time orbit. Paired recycling and parallel unitary estimation make the program readable at several resolutions. The joint record localizes the true gate label with a bounded conditional entropy. This gives a lower bound on the battery's coherence without assuming its spectrum lies on the system's active lattice.
 
 The symmetry-to-programming perspective is due to [Marvian and Spekkens](../references/RELATED_WORK.md#marvian2012). The information bound associated with relative entropy of asymmetry is established by [Gour, Marvian and Spekkens](../references/RELATED_WORK.md#gour2009). We give the finite-ensemble calculation explicitly and credit the two quantitative imported results where they enter.
 
@@ -275,77 +272,86 @@ For the last step, $`p_{\mathrm{err}}\le q\le1/2`$ and binary entropy is increas
 
 The result is uniform over the battery Hamiltonian, its dimension and degeneracies, its mixedness, and its energy distribution. No continuity estimate for an entropy on a growing output space is used.
 
-## 6. The leading logarithmic requirement
+<a id="6-the-leading-logarithmic-requirement"></a>
 
-### Corollary 6: asymptotic lower bound
+## 6. Sharp resource bounds
 
-For fixed $`H,U`$ with $`r=r_U\ge1`$, there are constants $`A_{H,U}<\infty`$ and $`\varepsilon_0>0`$ such that every implementation with $`0<\varepsilon\le\varepsilon_0`$ and $`\epsilon_F\le\varepsilon`$ obeys
+The preceding finite packing test records only whether the decoded label is correct. For the sharp bound, a decoder that misses the exact label can still recover its location at a coarser resolution. Each coarser estimate uses a shorter prefix of the same recycling circuit.
 
-```math
-C(\beta,H_B)
-\ge
-\frac r2\log\frac1\varepsilon
--\frac{3r}{2}\log\log\frac1\varepsilon
--A_{H,U}.
-```
+### Grid and local label count
 
-**Proof.** Set
+Fix the local cube, side $`b>0`$, and lower metric constant $`\mu>0`$ from [Transition rank, Sections 5 and 6](transition_rank.md#5-a-positive-local-choi-metric). Take a grid of spacing $`1/m`$ in that cube. For each grid point $`x`$, choose an actual time $`t_x`$ whose gate $`W_x=U_{t_x}`$ lies within Choi distance $`\mu/(8m)`$ of the ideal coordinate gate $`U_x`$. The grid is finite and actual times are dense in the orbit, so these choices can be made for each $`m`$.
+
+There are $`M=(\lfloor bm\rfloor+1)^r\ge (bm)^r`$ distinct labels. If two actual gate labels satisfy $`d_{\mathrm{Ch}}(W_x,W_y)\le w`$, then the lower metric bound and the triangle inequality give
 
 ```math
-\ell=\log\frac1\varepsilon,
-\qquad
-m=\left\lfloor
-\frac{\varepsilon^{-1/2}}{16\ell}
-\right\rfloor,
-\qquad
-a=4\sqrt{K_d\ell}.
+\|x-y\|_2\le w/\mu+1/(4m).
 ```
 
-As $`\varepsilon\to0`$, one has $`m\to\infty`$ and $`a/m\to0`$. Thus the estimator and packing hypotheses hold for all sufficiently small $`\varepsilon`$. Moreover,
+Counting grid points in the coordinate box containing this ball shows that, for each actual label as center, at most $`[2+2mw/\mu]^r`$ labels are at Choi distance at most $`w`$. This bound also applies when the radius exceeds the diameter of the packing.
+
+### Estimation with one program
+
+Take $`m`$ to be the largest power of two at most $`\varepsilon^{-1/2}/16`$. For sufficiently small $`\varepsilon`$ this gives
 
 ```math
-q\le\frac1{4\ell}+\frac1{4\ell}
-=\frac1{2\ell}.
+\frac{\varepsilon^{-1/2}}{32}\lt m\le\frac{\varepsilon^{-1/2}}{16}.
 ```
 
-Once the quantity inside the floor is at least two,
+Set $`m_j=m2^{-j}`$ for $`0\le j\le J`$, where $`J`$ is the largest integer for which $`m_J\ge m_0`$ with $`m_0`$ from Lemma 4. Thus $`m_J`$ remains bounded by $`2m_0`$ as the tolerance decreases. Let $`X`$ be uniform on the $`M`$ labels and insert a single program $`\beta_{t_X}`$.
+
+Run the paired recycler on blocks in order $`J,J-1,\ldots,0`$, with $`m_j`$ pairs in block $`j`$. Each block has its own parallel probe and reference from Lemma 4 on its odd registers and fixed inputs on its even registers. Keep all the probe outputs for their separate fixed measurements, denoted by $`Y_j`$. Deferring these measurements preserves the joint outcome law because subsequent gates act on the battery and fresh registers only.
+
+For each label, the marginal of $`(Y_J,\ldots,Y_j)`$ is exactly the experiment that stops after block $`j`$. Later unitaries act on systems that are traced out in this marginal. There are at most $`2m_j`$ pairs in that prefix. Lemma 3 bounds its total variation distance from the ideal prefix by $`8m_j\sqrt{\varepsilon}\le 2^{-j}/2`$. In the ideal prefix each probe has mean squared Choi error at most $`K_d/m_l^2`$ for its block $`l`$.
+
+Set $`A=\max\{1,\sqrt{K_d}\}`$ and use radii $`w_j=A4^j/m`$. The last radius satisfies $`w_J=Am/m_J^2\ge1`$ for sufficiently small $`\varepsilon`$. At any level $`j`$, Markov's inequality and a union bound give
 
 ```math
-m\ge\frac{\varepsilon^{-1/2}}{32\ell}.
+\Pr\left[\exists\,l\ge j:\ d_{\mathrm{Ch}}(Y_l,W_X)\gt w_l\ \middle|\ X\right]
+\le \frac12 2^{-j}+\frac{4K_d}{3A^2}4^{-j}.
 ```
 
-Consequently,
+The first term transfers the whole prefix event using its marginal total variation bound. This step allows correlated errors in the actual readouts.
+
+### Information and the resource law
+
+Let $`\mathcal S_j`$ contain the labels $`x`$ satisfying $`d_{\mathrm{Ch}}(Y_l,W_x)\le w_l`$ for every $`l\ge j`$. Decode any label $`\widehat X`$ in the first nonempty $`\mathcal S_j`$ in order $`0,1,\ldots,J`$, using a fixed tie rule. The last set contains every label because a Choi distance is at most one. If the true label belongs to $`\mathcal S_j`$, so does the decoded label by nesting. In that case their distance is at most $`2w_j`$ because both satisfy the constraint from $`Y_j`$.
+
+Define $`Q`$ as the smallest index for which $`d_{\mathrm{Ch}}(W_X,W_{\widehat X})\le2w_Q`$. The prefix bound gives
 
 ```math
-r\log\frac ma+\log c_{\mathrm{pack}}
-\ge
-\frac r2\ell-\frac{3r}{2}\log\ell
--r\left(7+\frac12\log K_d\right)
-+\log c_{\mathrm{pack}}.
+\Pr[Q\gt j]\le \frac12 2^{-j}+\frac{4K_d}{3A^2}4^{-j}.
 ```
 
-The explicit packing constants satisfy $`0<c_{\mathrm{pack}}<1`$. For sufficiently large $`\ell`$, the bracket in Theorem 5 is positive and at most $`r\ell/2`$. Multiplying it by $`q\le1/(2\ell)`$ therefore loses at most $`r/4`$. Since $`h_2(q)\le1`$, one may take
+Thus $`\mathbb E[Q]`$ is bounded by a sum of two convergent geometric series. Comparing its law with the probability distribution $`2^{-(j+1)}`$ on the nonnegative integers gives $`H(Q)\le1+\mathbb E[Q]`$ by nonnegativity of relative entropy. Given $`(\widehat X,Q=j)`$, the local counting bound puts $`X`$ in a set of cardinality at most $`[2+4A4^j/\mu]^r`$. Consequently
 
 ```math
-A_{H,U}
-=r\left(7+\frac12\log K_d\right)
--\log c_{\mathrm{pack}}
-+\frac r4+1.
+\begin{aligned}
+H(X\mid\widehat X)
+&\le H(Q)+H(X\mid\widehat X,Q)\\
+&\le 1+\mathbb E[Q]+r\log(2+4A/\mu)+2r\mathbb E[Q]\\
+&=O_{H,U}(1).
+\end{aligned}
 ```
 
-This proves the stated bound. The particular constant and logarithmic remainder are consequences of this parameter choice; the leading coefficient is the quantity matched by the construction. ∎
-
-Taking the infimum over all allowed implementations preserves the inequality. Also, $`C(\beta,H_B)\le\log d_B`$, so the same argument yields
+All probes, controls and measurements are fixed before the program is chosen. Lemma 2 therefore gives
 
 ```math
-d_B
-\ge
-2^{-A_{H,U}}
-\varepsilon^{-r/2}
-\left(\log\frac1\varepsilon\right)^{-3r/2}.
+C(\beta,H_B)\ge I(X;\widehat X)
+=\log M-H(X\mid\widehat X)
+\ge \frac r2\log\frac1\varepsilon-O_{H,U}(1).
 ```
 
-Together with the [finite battery construction](battery_construction.md), these are the matching leading entropy and logarithmic dimension requirements stated in the model.
+The argument applies to every admissible battery, including mixed states and degeneracies. Since $`C(\beta,H_B)\le\log d_B`$ for each battery individually, it also gives $`d_B=\Omega_{H,U}(\varepsilon^{-r/2})`$. An independent dimension check uses just the constant-error packing decoder from Section 4 with $`m`$ proportional to $`\varepsilon^{-1/2}`$ and fixed sufficiently large $`a`$. For its POVM $`\{E_x\}`$ on the battery, the inequality $`\beta_{t_x}\preceq I_B`$ gives
+
+```math
+p_{\mathrm{succ}}
+=\frac1M\sum_x\mathrm{Tr}(E_x\beta_{t_x})
+\le\frac1M\sum_x\mathrm{Tr}(E_x)
+=\frac{d_B}{M}.
+```
+
+Taking the infimum of the coherence bound and the minimum of the dimension bound requires no common optimizing battery. The [finite battery construction](battery_construction.md) supplies both matching upper bounds. Hashimoto, Yoshida, and Murao's [unrestricted programming comparison](../references/RELATED_WORK.md#hashimoto2026) concerns program dimension. The multiscale argument above additionally retains the entropy information needed for physical battery coherence.
 
 ## 7. Half-diamond accuracy and the zero-rank case
 
@@ -359,7 +365,7 @@ For a unitary target,
 
 Indeed, for each pure input on system and reference, the ideal output is pure. The two-outcome test onto that ideal output gives $`1-F`$ as a probability difference, which is at most the output trace distance. Optimizing over inputs proves the inequality; mixed inputs can be purified.
 
-Thus imposing $`\delta\le\varepsilon`$ also satisfies the hypothesis of Theorem 5 and Corollary 6, with the same numerical error budget $`\varepsilon`$. The lower bounds apply separately to each optimization
+Thus imposing $`\delta\le\varepsilon`$ also satisfies the hypothesis of Theorem 5 and Section 6, with the same numerical error budget $`\varepsilon`$. The lower bounds apply separately to each optimization
 
 ```math
 C_{\min}^{(e)}(\varepsilon),

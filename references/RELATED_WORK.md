@@ -19,24 +19,21 @@ The result combines established information-theoretic and reference-frame method
 | Relative-entropy asymmetry bounds accessible orbit information | [Gour, Marvian, and Spekkens](#gour2009) | A finite-ensemble relative-entropy identity bounds the decoder's information by battery coherence. |
 | Approximate reuse by alternating a processor and its inverse | [Chiribella, Yang, and Renner](#chiribella2021); current statement in [Castellano et al.](#castellano2026) | Supplies many approximately independent gate queries from one battery program. |
 | Universal parallel unitary estimation at Heisenberg scaling | [Yang, Renner, and Chiribella](#yang2020) | Resolves a finite packing of the physical gate orbit. |
-| Parameter count as a guide to programming memory | [Yang et al.](#yang2020), [He and Yang](#heyang2026) | Motivation; the converse uses a proved local metric packing of this particular orbit. |
+| Memory cost of programming a smooth unitary family | [Yang et al.](#yang2020), [He and Yang](#heyang2026), and [Hashimoto et al.](#hashimoto2026) | Their programming results concern register dimension. The gate orbit here has a physical generator and the converse also bounds battery coherence. |
 | Coherent energy shifts and smooth finite packets | [Åberg](#aberg2014), [Chiribella et al.](#chiribella2021) | Extended to the active integer lattice, with finite boundary completion. |
 | Finite reference frames under general conservation laws | [Popescu et al.](#popescu2018) | Establishes that finite arbitrary-spectrum implementations already exist. |
 | Entropic coherence lower bounds for the same gate task | [Castellano et al.](#castellano2026) | Closest comparison for the optimal entropy and dimension laws. |
 
-The project-specific conclusion is the matching leading law
+For either accuracy metric, the project proves the following resource laws over arbitrary finite mixed batteries under exact additive energy conservation.
 
 ```math
-\lim_{\varepsilon\to0}
-\frac{C_{\min}^{(e)}(\varepsilon)}{\log_2(1/\varepsilon)}
-=
-\lim_{\varepsilon\to0}
-\frac{\log_2 D_{\min}^{(e)}(\varepsilon)}{\log_2(1/\varepsilon)}
-=\frac{r_U}{2},
-\qquad e\in\{\epsilon_F,\delta\},
+C_{\min}^{(e)}(\varepsilon)
+=\frac{r_U}{2}\log_2(1/\varepsilon)+O_{H,U}(1),
+\qquad
+D_{\min}^{(e)}(\varepsilon)=\Theta_{H,U}(\varepsilon^{-r_U/2}).
 ```
 
-with the separate optimizations defined in the [model](../science/model.md). The proof identifies the closed projective gate orbit with an $`r_U`$-dimensional torus quotient, obtains the entropy converse from finite-packing discrimination, and realizes the matching dimension exponent with a positive finite energy lattice. The componentwise construction excludes spectator transitions and keeps mean battery energy at $`O_{H,U}(\varepsilon^{-1/2})`$. These statements are proved in the science documents; they are not consequences of a parameter count asserted without a local metric argument.
+The [converse](../science/coherence_converse.md#6-sharp-resource-bounds) estimates one orbit label using several prefix lengths of the same battery-recycling experiment. The prefix guarantees localize the label with bounded conditional entropy. The [construction](../science/battery_construction.md) realizes the upper bounds on a positive finite energy lattice. The active lattice excludes spectator transitions and the construction keeps mean battery energy at $`O_{H,U}(\varepsilon^{-1/2})`$.
 
 <a id="castellano2026"></a>
 
@@ -95,6 +92,16 @@ The work bounds the memory and circuit costs of programming shallow circuit fami
 
 Its resource is program Hilbert-space size. It does not provide the mixed-battery entropic energy-coherence converse or the exactly conserving arbitrary-spectrum construction used here. We do not import Proposition 28. Instead, the gate orbit's local Choi metric, finite projective stabilizer, and packing size are established explicitly. The known connection between dimension, distinguishability, and programming remains part of the attribution.
 
+<a id="hashimoto2026"></a>
+
+## Hashimoto, Yoshida, and Murao: barycentric programming
+
+Yutaka Hashimoto, Satoshi Yoshida, and Mio Murao, *Barycentric programming: Classical realization of programs for universal quantum processors*. [arXiv:2611.02441](https://arxiv.org/abs/2611.02441), November 2026. See [Theorem 1 and Supplemental Section S7](https://arxiv.org/pdf/2611.02441). Bibliography key: `hashimoto2026barycentric`.
+
+For a compact smooth unitary family of dimension $`\nu`$, their Theorem 1 uses randomized classical labels to attain $`(\nu/2)\log_2(1/\varepsilon)+O(1)`$ program bits at half-diamond tolerance $`\varepsilon`$. Their arbitrary-program dimension lower bound in Theorem S13 has the same leading term with a negative $`(3\nu/2)\log_2\log_2(1/\varepsilon)`$ correction. It combines unitary estimation with approximate recycling and a communication lower bound.
+
+Our exact-conservation model charges the initial energy coherence of the battery that implements the gate. A fixed-error packed-label discrimination bound already controls dimension in that setting. The coarse-to-fine inference additionally controls conditional entropy with the same order of recycling error, which makes the additive-constant coherence bound possible. The local geometry comes from the active energy gaps. The conserving sine-lattice construction supplies the matching physical implementation.
+
 <a id="gour2009"></a>
 
 ## Gour, Marvian, and Spekkens: orbit information and asymmetry
@@ -143,7 +150,7 @@ Sandu Popescu, Ana Belén Sainz, Anthony J. Short, and Andreas Winter, *Quantum 
 
 Theorem 1 constructs finite reference systems from many replicas of the controlled system. Partial swaps implement arbitrary target unitaries while preserving extensive quantities. Appendices C–D give an $`O(1/N)`$ trace-error estimate for the repeated construction.
 
-Thus finite conserving implementations for arbitrary finite system spectra already exist. This project does not claim that existence result. Its construction instead matches an optimal entropic active-rank law and a polynomial **total** battery-dimension exponent. The general replica construction does not state that optimum or the unrestricted mixed-state entropy converse.
+Thus finite conserving implementations for arbitrary finite system spectra already exist. This project does not claim that existence result. Its construction instead matches an optimal entropic active-rank law and a constant-factor scaling law for **total** battery dimension. The general replica construction does not state that optimum or the unrestricted mixed-state entropy converse.
 
 <a id="castellanosekatski2025"></a>
 
@@ -157,7 +164,7 @@ No prepartition rank, iid-sum entropy asymptotic, or example from this source is
 
 ## Scope of the comparison
 
-The strongest antecedents establish the information-theoretic framework, the recycling and estimation tools, conserving controller constructions, and the necessity of entropic coherence. The contribution developed here is their use in a matching, gate-specific resource characterization for arbitrary mixed finite batteries: an $`r_U/2`$ entropy coefficient and the same leading logarithmic dimension coefficient for arbitrary fixed finite spectra.
+The strongest antecedents establish the information-theoretic framework, the recycling and estimation tools, conserving controller constructions, and the necessity of entropic coherence. The contribution developed here is their use in a matching, gate-specific resource characterization for arbitrary mixed finite batteries: an additive-constant coherence law and constant-factor dimension law for arbitrary fixed finite spectra.
 
 No statement is made here about continuous-spectrum batteries, approximate conservation, a uniform limit in growing system dimension, or physically efficient preparation of the optimal battery and joint unitary. Exact rational relations can affect $`r_U`$; constants in the construction depend on the fixed arithmetic embedding. These limits are part of the theorem's scope, not assumptions supplied by the cited general programming results.
 

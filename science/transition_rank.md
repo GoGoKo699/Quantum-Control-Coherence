@@ -276,7 +276,7 @@ M&\ge c_{\mathrm{pack}}\eta^{-r}.
 
 The constants depend only on the fixed gate and Hamiltonian, through the chosen integer coordinates.
 
-They also satisfy $`0<c_{\mathrm{pack}}<1`$: indeed, $`\lambda_{\min}(\Sigma)\le\mathrm{Tr}\Sigma\le R^2`$, and hence $`\mu b/2\le1/(8\sqrt{2r})<1`$.
+They also satisfy $`0\lt c_{\mathrm{pack}}\lt1`$: indeed, $`\lambda_{\min}(\Sigma)\le\mathrm{Tr}\Sigma\le R^2`$, and hence $`\mu b/2\le1/(8\sqrt{2r})\lt1`$.
 
 **Proof.** In the cube $`[0,b]^r`$, place a rectangular grid with coordinate spacing $`h=2\eta/\mu`$. The assumption on $`\eta`$ ensures $`h\le b/2`$. Differences between cube points have norm at most $`b\sqrt r=1/(4R)`$, so the local metric bound applies. Two grid points are at Choi distance at least $`\mu h=2\eta`$.
 
