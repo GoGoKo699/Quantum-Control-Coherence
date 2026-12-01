@@ -1,0 +1,394 @@
+{
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "scope": "Finite checks of local geometry and a synthetic correlated-readout law.",
+  "geometry": [
+    {
+      "case": "qubit_hadamard",
+      "active_rank": 1,
+      "covariance_eigenvalues": [
+        0.4999999999999999
+      ],
+      "maximum_overlap_discrepancy": 2.2219867744968905e-16,
+      "local_counts": [
+        {
+          "grid_spacing_inverse": 32,
+          "labels": 9,
+          "radius_grid_units": 0.5,
+          "maximum_labels_in_ball": 1,
+          "upper_bound": 4.0
+        },
+        {
+          "grid_spacing_inverse": 32,
+          "labels": 9,
+          "radius_grid_units": 1,
+          "maximum_labels_in_ball": 3,
+          "upper_bound": 6.000000000000001
+        },
+        {
+          "grid_spacing_inverse": 32,
+          "labels": 9,
+          "radius_grid_units": 2,
+          "maximum_labels_in_ball": 5,
+          "upper_bound": 10.000000000000002
+        },
+        {
+          "grid_spacing_inverse": 32,
+          "labels": 9,
+          "radius_grid_units": 4,
+          "maximum_labels_in_ball": 9,
+          "upper_bound": 18.000000000000004
+        },
+        {
+          "grid_spacing_inverse": 64,
+          "labels": 17,
+          "radius_grid_units": 0.5,
+          "maximum_labels_in_ball": 1,
+          "upper_bound": 4.0
+        },
+        {
+          "grid_spacing_inverse": 64,
+          "labels": 17,
+          "radius_grid_units": 1,
+          "maximum_labels_in_ball": 3,
+          "upper_bound": 6.000000000000001
+        },
+        {
+          "grid_spacing_inverse": 64,
+          "labels": 17,
+          "radius_grid_units": 2,
+          "maximum_labels_in_ball": 5,
+          "upper_bound": 10.000000000000002
+        },
+        {
+          "grid_spacing_inverse": 64,
+          "labels": 17,
+          "radius_grid_units": 4,
+          "maximum_labels_in_ball": 11,
+          "upper_bound": 18.000000000000004
+        },
+        {
+          "grid_spacing_inverse": 128,
+          "labels": 33,
+          "radius_grid_units": 0.5,
+          "maximum_labels_in_ball": 1,
+          "upper_bound": 4.0
+        },
+        {
+          "grid_spacing_inverse": 128,
+          "labels": 33,
+          "radius_grid_units": 1,
+          "maximum_labels_in_ball": 3,
+          "upper_bound": 6.000000000000001
+        },
+        {
+          "grid_spacing_inverse": 128,
+          "labels": 33,
+          "radius_grid_units": 2,
+          "maximum_labels_in_ball": 5,
+          "upper_bound": 10.000000000000002
+        },
+        {
+          "grid_spacing_inverse": 128,
+          "labels": 33,
+          "radius_grid_units": 4,
+          "maximum_labels_in_ball": 11,
+          "upper_bound": 18.000000000000004
+        }
+      ]
+    },
+    {
+      "case": "qutrit_fourier_irrational",
+      "active_rank": 2,
+      "covariance_eigenvalues": [
+        0.22222222222222232,
+        0.6666666666666669
+      ],
+      "maximum_overlap_discrepancy": 7.771561172376096e-16,
+      "local_counts": [
+        {
+          "grid_spacing_inverse": 32,
+          "labels": 16,
+          "radius_grid_units": 0.5,
+          "maximum_labels_in_ball": 1,
+          "upper_bound": 24.999999999999993
+        },
+        {
+          "grid_spacing_inverse": 32,
+          "labels": 16,
+          "radius_grid_units": 1,
+          "maximum_labels_in_ball": 7,
+          "upper_bound": 63.99999999999997
+        },
+        {
+          "grid_spacing_inverse": 32,
+          "labels": 16,
+          "radius_grid_units": 2,
+          "maximum_labels_in_ball": 16,
+          "upper_bound": 195.99999999999991
+        },
+        {
+          "grid_spacing_inverse": 32,
+          "labels": 16,
+          "radius_grid_units": 4,
+          "maximum_labels_in_ball": 16,
+          "upper_bound": 675.9999999999997
+        },
+        {
+          "grid_spacing_inverse": 64,
+          "labels": 64,
+          "radius_grid_units": 0.5,
+          "maximum_labels_in_ball": 1,
+          "upper_bound": 24.999999999999993
+        },
+        {
+          "grid_spacing_inverse": 64,
+          "labels": 64,
+          "radius_grid_units": 1,
+          "maximum_labels_in_ball": 7,
+          "upper_bound": 63.99999999999997
+        },
+        {
+          "grid_spacing_inverse": 64,
+          "labels": 64,
+          "radius_grid_units": 2,
+          "maximum_labels_in_ball": 37,
+          "upper_bound": 195.99999999999991
+        },
+        {
+          "grid_spacing_inverse": 64,
+          "labels": 64,
+          "radius_grid_units": 4,
+          "maximum_labels_in_ball": 62,
+          "upper_bound": 675.9999999999997
+        },
+        {
+          "grid_spacing_inverse": 128,
+          "labels": 256,
+          "radius_grid_units": 0.5,
+          "maximum_labels_in_ball": 1,
+          "upper_bound": 24.999999999999993
+        },
+        {
+          "grid_spacing_inverse": 128,
+          "labels": 256,
+          "radius_grid_units": 1,
+          "maximum_labels_in_ball": 7,
+          "upper_bound": 63.99999999999997
+        },
+        {
+          "grid_spacing_inverse": 128,
+          "labels": 256,
+          "radius_grid_units": 2,
+          "maximum_labels_in_ball": 37,
+          "upper_bound": 195.99999999999991
+        },
+        {
+          "grid_spacing_inverse": 128,
+          "labels": 256,
+          "radius_grid_units": 4,
+          "maximum_labels_in_ball": 127,
+          "upper_bound": 675.9999999999997
+        }
+      ]
+    },
+    {
+      "case": "qutrit_spectator",
+      "active_rank": 1,
+      "covariance_eigenvalues": [
+        0.33333333333333326
+      ],
+      "maximum_overlap_discrepancy": 3.3308522795638643e-16,
+      "local_counts": [
+        {
+          "grid_spacing_inverse": 32,
+          "labels": 9,
+          "radius_grid_units": 0.5,
+          "maximum_labels_in_ball": 1,
+          "upper_bound": 4.449489742783179
+        },
+        {
+          "grid_spacing_inverse": 32,
+          "labels": 9,
+          "radius_grid_units": 1,
+          "maximum_labels_in_ball": 3,
+          "upper_bound": 6.898979485566357
+        },
+        {
+          "grid_spacing_inverse": 32,
+          "labels": 9,
+          "radius_grid_units": 2,
+          "maximum_labels_in_ball": 7,
+          "upper_bound": 11.797958971132713
+        },
+        {
+          "grid_spacing_inverse": 32,
+          "labels": 9,
+          "radius_grid_units": 4,
+          "maximum_labels_in_ball": 9,
+          "upper_bound": 21.595917942265427
+        },
+        {
+          "grid_spacing_inverse": 64,
+          "labels": 17,
+          "radius_grid_units": 0.5,
+          "maximum_labels_in_ball": 1,
+          "upper_bound": 4.449489742783179
+        },
+        {
+          "grid_spacing_inverse": 64,
+          "labels": 17,
+          "radius_grid_units": 1,
+          "maximum_labels_in_ball": 3,
+          "upper_bound": 6.898979485566357
+        },
+        {
+          "grid_spacing_inverse": 64,
+          "labels": 17,
+          "radius_grid_units": 2,
+          "maximum_labels_in_ball": 7,
+          "upper_bound": 11.797958971132713
+        },
+        {
+          "grid_spacing_inverse": 64,
+          "labels": 17,
+          "radius_grid_units": 4,
+          "maximum_labels_in_ball": 13,
+          "upper_bound": 21.595917942265427
+        },
+        {
+          "grid_spacing_inverse": 128,
+          "labels": 33,
+          "radius_grid_units": 0.5,
+          "maximum_labels_in_ball": 1,
+          "upper_bound": 4.449489742783179
+        },
+        {
+          "grid_spacing_inverse": 128,
+          "labels": 33,
+          "radius_grid_units": 1,
+          "maximum_labels_in_ball": 3,
+          "upper_bound": 6.898979485566357
+        },
+        {
+          "grid_spacing_inverse": 128,
+          "labels": 33,
+          "radius_grid_units": 2,
+          "maximum_labels_in_ball": 7,
+          "upper_bound": 11.797958971132713
+        },
+        {
+          "grid_spacing_inverse": 128,
+          "labels": 33,
+          "radius_grid_units": 4,
+          "maximum_labels_in_ball": 13,
+          "upper_bound": 21.595917942265427
+        }
+      ]
+    }
+  ],
+  "decoder": [
+    {
+      "rank": 1,
+      "grid_side": 4,
+      "labels": 4,
+      "worst_conditional_scale_tail": [
+        0.125
+      ],
+      "prefix_corruption_bound": [
+        0.25
+      ],
+      "mean_error_scale": 0.03125,
+      "conditional_label_entropy_bits": 1.2684785861049794,
+      "conditional_entropy_bound_bits": 3.415678094887362,
+      "exact_label_success": 0.25
+    },
+    {
+      "rank": 1,
+      "grid_side": 8,
+      "labels": 8,
+      "worst_conditional_scale_tail": [
+        0.1875,
+        0.0
+      ],
+      "prefix_corruption_bound": [
+        0.25,
+        0.125
+      ],
+      "mean_error_scale": 0.111328125,
+      "conditional_label_entropy_bits": 1.4818541903712206,
+      "conditional_entropy_bound_bits": 3.655912469887362,
+      "exact_label_success": 0.12890625
+    },
+    {
+      "rank": 1,
+      "grid_side": 16,
+      "labels": 16,
+      "worst_conditional_scale_tail": [
+        0.21875,
+        0.0625
+      ],
+      "prefix_corruption_bound": [
+        0.25,
+        0.125
+      ],
+      "mean_error_scale": 0.19189453125,
+      "conditional_label_entropy_bits": 1.6369433059990133,
+      "conditional_entropy_bound_bits": 3.897611688637362,
+      "exact_label_success": 0.0673828125
+    },
+    {
+      "rank": 2,
+      "grid_side": 4,
+      "labels": 16,
+      "worst_conditional_scale_tail": [
+        0.203125,
+        0.0
+      ],
+      "prefix_corruption_bound": [
+        0.25,
+        0.125
+      ],
+      "mean_error_scale": 0.12109375,
+      "conditional_label_entropy_bits": 2.0627662826308093,
+      "conditional_entropy_bound_bits": 6.249324939774724,
+      "exact_label_success": 0.0625
+    },
+    {
+      "rank": 2,
+      "grid_side": 8,
+      "labels": 64,
+      "worst_conditional_scale_tail": [
+        0.23828125,
+        0.025390625
+      ],
+      "prefix_corruption_bound": [
+        0.25,
+        0.125
+      ],
+      "mean_error_scale": 0.205474853515625,
+      "conditional_label_entropy_bits": 2.2990238005677073,
+      "conditional_entropy_bound_bits": 6.671230457352849,
+      "exact_label_success": 0.016845703125
+    },
+    {
+      "rank": 2,
+      "grid_side": 16,
+      "labels": 256,
+      "worst_conditional_scale_tail": [
+        0.2470703125,
+        0.10107421875,
+        0.0
+      ],
+      "prefix_corruption_bound": [
+        0.25,
+        0.125,
+        0.0625
+      ],
+      "mean_error_scale": 0.3012657165527344,
+      "conditional_label_entropy_bits": 2.3470460490554474,
+      "conditional_entropy_bound_bits": 7.150184772538396,
+      "exact_label_success": 0.0043544769287109375
+    }
+  ]
+}

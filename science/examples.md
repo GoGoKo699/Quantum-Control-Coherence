@@ -2,7 +2,7 @@
 
 The rank in the [resource theorem](model.md#4-exact-statement-of-the-resource-law) belongs to the pair $`(H,U)`$. These examples make it computable before building a controller. They also separate the number of system levels, the number of active frequencies, and the dimension of a sufficient finite battery.
 
-In every example, energies are in fixed units and the matrices are expressed in an energy eigenbasis. The claimed minimum dimension is an asymptotic exponent as the error $`\varepsilon`$ tends to zero. The displayed finite dimensions describe the construction, not exact finite-error minima.
+In every example, energies are in fixed units and the matrices are expressed in an energy eigenbasis. The minimum-dimension formula holds up to constants as the error $`\varepsilon`$ tends to zero. The displayed finite dimensions describe the construction, not exact finite-error minima.
 
 ## 1. A qubit rotation uses one frequency
 
@@ -20,9 +20,9 @@ The active gaps are $`0,1,-1`$. Their integer span is $`\mathbb Z`$, so $`r_U=1`
 ```math
 C_{\min}^{(e)}(\varepsilon)
 =\frac12\log_2(1/\varepsilon)
-+O(\log\log(1/\varepsilon)),
++O_{H,U}(1),
 \qquad
-D_{\min}^{(e)}(\varepsilon)=\varepsilon^{-1/2+o(1)}.
+D_{\min}^{(e)}(\varepsilon)=\Theta(\varepsilon^{-1/2}).
 ```
 
 For the [finite construction](battery_construction.md), choose integer charges $`s_0=0,s_1=1`$ and margin $`K=1`$. A length-$`L`$ sine packet sits on battery energies $`2,\ldots,L+1`$ inside the full ladder $`0,\ldots,L+3`$. The full battery dimension is $`L+4`$, and its mean energy is $`1+(L+1)/2`$.
@@ -31,7 +31,9 @@ In a complete total-energy sector with label $`q`$, the two states $`|0,q\rangle
 
 This exponent agrees with established qubit results. The contribution of the general theorem is its extension to arbitrary fixed spectra and mixed finite competitors; see the [closest-work comparison](../references/RELATED_WORK.md#castellano2026).
 
-## 2. Two three-level spectra give different controller exponents
+<a id="2-two-three-level-spectra-give-different-controller-exponents"></a>
+
+## 2. Two three-level spectra give different minimum dimensions
 
 Use the same fully supported Fourier gate in both cases:
 
@@ -42,12 +44,12 @@ Use the same fully supported Fourier gate in both cases:
 
 Since every entry is nonzero, all differences of the three energies are active.
 
-| System spectrum | Active group | Rank | Leading minimum coherence | Minimum-dimension exponent |
+| System spectrum | Active group | Rank | Leading minimum coherence | Minimum dimension |
 |---|---|---:|---|---:|
-| $`0,1,2`$ | $`\mathbb Z`$ | $`1`$ | $`\frac12\log_2(1/\varepsilon)`$ | $`1/2`$ |
-| $`0,1,\sqrt2`$ | $`\mathbb Z+\sqrt2\mathbb Z`$ | $`2`$ | $`\log_2(1/\varepsilon)`$ | $`1`$ |
+| $`0,1,2`$ | $`\mathbb Z`$ | $`1`$ | $`\frac12\log_2(1/\varepsilon)`$ | $`\Theta(\varepsilon^{-1/2})`$ |
+| $`0,1,\sqrt2`$ | $`\mathbb Z+\sqrt2\mathbb Z`$ | $`2`$ | $`\log_2(1/\varepsilon)`$ | $`\Theta(\varepsilon^{-1})`$ |
 
-The coherence column gives the leading term; its controlled remainder is $`O(\log\log(1/\varepsilon))`$. The last column means $`D_{\min}=\varepsilon^{-\alpha+o(1)}`$.
+The coherence column omits an additive term bounded for each fixed example.
 
 For the equally spaced spectrum, take $`\omega=1`$ and charges $`s=(0,1,2)`$. The construction has $`K=2`$, dimension $`L+6`$, and mean energy $`2+(L+1)/2`$.
 
@@ -150,11 +152,11 @@ For a generic fixed nondegenerate $`d`$-level Hamiltonian, the $`d-1`$ gaps from
 ```math
 C_{\min}^{(e)}(\varepsilon)
 =\frac{d-1}{2}\log_2(1/\varepsilon)
-+O_{H,U}(\log\log(1/\varepsilon)),
++O_{H,U}(1),
 \qquad
-D_{\min}^{(e)}(\varepsilon)=\varepsilon^{-(d-1)/2+o(1)}.
+D_{\min}^{(e)}(\varepsilon)=\Theta_{H,U}(\varepsilon^{-(d-1)/2}).
 ```
 
 Here generic excludes a countable union of rational-relation hyperplanes in the spectrum and zero-block conditions on the gate. The assertion concerns each such fixed pair. It does not make the constants uniform as $`d`$ increases.
 
-The [verification suite](../verification/README.md) checks finite instances of these distinctions by constructing a global conserving unitary and comparing its reduced channel with the translation-overlap formula. Rational ranks are supplied by exact model definitions; floating-point eigenvalues are not used to decide rational independence.
+The [verification suite](../verification/README.md) checks finite instances of these distinctions through finite conserving unitaries and local gate-orbit metric checks. Rational ranks are supplied by exact model definitions; floating-point eigenvalues are not used to decide rational independence.

@@ -1,6 +1,6 @@
 # Learning map: coherence for finite quantum control
 
-This map organizes the scientific understanding needed to follow the [resource theorem](../science/model.md#4-exact-statement-of-the-resource-law): for a fixed Hamiltonian and gate, the rational rank of the active energy transitions fixes the leading coherence requirement and the leading exponent of the minimum battery dimension.
+This map organizes the scientific understanding needed to follow the [resource theorem](../science/model.md#4-exact-statement-of-the-resource-law): for a fixed Hamiltonian and gate, the rational rank of the active energy transitions fixes minimum coherence up to an additive constant and minimum battery dimension up to constant factors.
 
 There are exactly **30 milestones**, with stable IDs **M01 through M30**. The first **12** build the background from quantum states and physical operations to the complete resource model. The remaining **18** follow the argument from the gate's active frequencies through the information converse and finite construction to their common conclusion. This allocation gives the several prerequisite areas enough room while placing most of the map on the project's mechanism, contribution, and limits.
 
@@ -179,7 +179,7 @@ Dependencies below name earlier understanding targets. Each phase ends by assemb
 
 **Conceptual connection:** The same coordinates will describe the gate's phase orbit and the battery's allowed energy shifts. Rational rank measures independent frequency information, rather than the number of system levels.
 
-**Source pointers:** [Locally supplied frequency-lattice bridge](ANCHOR_BRIDGE.md#conservation-and-active-frequencies); [transition group and coordinates, Sections 1 and 2](../science/transition_rank.md#1-the-active-transition-group); [qutrit comparison](../science/examples.md#2-two-three-level-spectra-give-different-controller-exponents).
+**Source pointers:** [Locally supplied frequency-lattice bridge](ANCHOR_BRIDGE.md#conservation-and-active-frequencies); [transition group and coordinates, Sections 1 and 2](../science/transition_rank.md#1-the-active-transition-group); [qutrit comparison](../science/examples.md#2-two-three-level-spectra-give-different-minimum-dimensions).
 
 <a id="m11"></a>
 
@@ -361,35 +361,35 @@ Dependencies below name earlier understanding targets. Each phase ends by assemb
 
 <a id="m22"></a>
 
-### M22. Combining packing, estimation, recycling, and Fano
+### M22. Reading one battery at several resolutions
 
 **Phase:** Narrative/innovation.
 
-**Central question:** How do the geometric and operational errors combine into a finite-error coherence bound?
+**Central question:** How can a battery reveal useful information even when a fine estimate of the gate is wrong?
 
-**Understanding target:** Explain nearest-point decoding at separation $`a/m`$. Identify the two contributions to $`q=4K_d/a^2+4m\sqrt{\varepsilon}`$: ideal estimation error and imperfect recycling. Use Holevo and Fano to interpret the bound $`C\ge(1-q)[r_U\log(m/a)+\log c_{\mathrm{pack}}]-h_2(q)`$ under the stated packing, estimator, and $`q\le1/2`$ conditions.
+**Understanding target:** Track the coarse-to-fine recycling circuit. Explain why reading only the first blocks gives exactly the marginal of the full readout, why the trace-distance error of that prefix scales as $`2^{-j}`$, and how the larger Choi radii make ideal estimation failures smaller at coarse levels. Form the nested candidate sets and explain why the finest consistent choice is still localized by every valid coarser estimate.
 
-**Dependencies and story role:** Uses [M08](#m08), [M18](#m18), [M19](#m19), [M20](#m20), and [M21](#m21). It assembles the separate converse ingredients into one finite-parameter statement.
+**Dependencies and story role:** Uses [M06](#m06), [M18](#m18), [M19](#m19), [M20](#m20), and [M21](#m21). It converts estimation and recycling bounds into a bound on the distance between the true and inferred labels.
 
-**Conceptual connection:** More available messages increase the required coherence, while both estimation uncertainty and recycling error reduce the information that can be certified.
+**Conceptual connection:** The inference uses the joint law of each circuit prefix. Correlations among the estimates are compatible with its distance bound.
 
-**Source pointers:** [Local general-message Fano bridge](ANCHOR_BRIDGE.md#entropy-and-information); [converse, Section 4 and Theorem 5](../science/coherence_converse.md#5-finite-error-converse).
+**Source pointers:** [Sharp converse, estimation with one program](../science/coherence_converse.md#6-sharp-resource-bounds), [converse verifier](../verification/README.md#finite-checks-of-the-coherence-converse).
 
 <a id="m23"></a>
 
-### M23. The logarithmic converse and the dimension lower bound
+### M23. Bounding label entropy and battery dimension
 
 **Phase:** Narrative/innovation.
 
-**Central question:** How does the finite-message argument produce one half of a logarithm per active frequency?
+**Central question:** How does localization of the label give an additive-constant lower bound on the coherence?
 
-**Understanding target:** Explain the parameter balance $`m\sim\varepsilon^{-1/2}/\log(1/\varepsilon)`$ and $`a\sim\sqrt{\log(1/\varepsilon)}`$. Track the leading coefficient $`r_U/2`$ and the proved negative correction $`(3r_U/2)\log\log(1/\varepsilon)`$. Transfer the result to battery dimension through $`C\le\log d_B`$ and to half-diamond accuracy through $`\epsilon_F\le\delta`$.
+**Understanding target:** Let $`Q`$ index the first radius that contains the true label around the inferred one. Use the geometric tail to bound $`H(Q)`$ and $`\mathbb E[Q]`$. Combine these with the number of lattice labels in that radius to bound $`H(X\mid\widehat X)`$. Apply Holevo to the uniform label ensemble, transfer through $`C\le\log_2 d_B`$, and use $`\epsilon_F\le\delta`$ to cover half-diamond accuracy.
 
-**Dependencies and story role:** Uses [M06](#m06), [M07](#m07), and [M22](#m22). It completes the lower-bound branch for all finite mixed competitors.
+**Dependencies and story role:** Uses [M06](#m06), [M07](#m07), [M09](#m09), and [M22](#m22). It completes the lower bounds on separately optimized resources.
 
-**Conceptual connection:** The converse fixes a leading coefficient and exponent, while retaining logarithmic corrections. Achievability and any matching conclusion still require an explicit conserving implementation.
+**Conceptual connection:** This conditional entropy accounts for how far the decoder missed. A single exact-label error flag gives only the weaker finite packing estimate.
 
-**Source pointers:** [Information and accuracy conventions](ANCHOR_BRIDGE.md#notation); [converse, Corollary 6](../science/coherence_converse.md#6-the-leading-logarithmic-requirement); [half-diamond transfer and zero rank](../science/coherence_converse.md#7-half-diamond-accuracy-and-the-zero-rank-case).
+**Source pointers:** [Entropy and information](ANCHOR_BRIDGE.md#entropy-and-information), [sharp converse](../science/coherence_converse.md#6-sharp-resource-bounds), and [half-diamond transfer and zero rank](../science/coherence_converse.md#7-half-diamond-accuracy-and-the-zero-rank-case).
 
 <a id="m24"></a>
 
@@ -463,11 +463,11 @@ Dependencies below name earlier understanding targets. Each phase ends by assemb
 
 **Central question:** What exactly becomes optimal when the converse and the finite construction meet?
 
-**Understanding target:** Choose the packet width for each accuracy metric and combine [M23](#m23) with [M24](#m24) through [M27](#m27). Explain why both $`C_{\min}^{(e)}(\varepsilon)/\log_2(1/\varepsilon)`$ and $`\log_2D_{\min}^{(e)}(\varepsilon)/\log_2(1/\varepsilon)`$ tend to $`r_U/2`$. Retain the polylogarithmic dimension gap and the exact zero-rank endpoint.
+**Understanding target:** Choose the packet width for each accuracy metric and combine [M23](#m23) with [M24](#m24) through [M27](#m27). Locate the additive constant in $`C_{\min}^{(e)}(\varepsilon)`$ and the fixed factors in $`D_{\min}^{(e)}(\varepsilon)`$. Recover the exact zero-rank endpoint.
 
 **Dependencies and story role:** Integrates [M12](#m12), [M14](#m14), [M23](#m23), and [M24](#m24) through [M27](#m27). It joins the two proof branches into the principal theorem.
 
-**Conceptual connection:** A particular pure lattice battery matches the leading lower bound for arbitrary finite mixed competitors. This does not establish a constant-factor dimension optimum or an optimal mean-energy law.
+**Conceptual connection:** The pure lattice construction matches the coherence and dimension lower bounds for arbitrary finite mixed batteries. The construction gives an achievable mean-energy scaling.
 
 **Source pointers:** [Bridge to the project theorem](ANCHOR_BRIDGE.md#beyond-the-anchor); [model, exact resource law](../science/model.md#4-exact-statement-of-the-resource-law); [construction, resource consequences](../science/battery_construction.md#7-resource-consequences-and-limits).
 
@@ -495,7 +495,7 @@ Dependencies below name earlier understanding targets. Each phase ends by assemb
 
 **Central question:** What does the complete argument teach about the physical resources of a quantum controller?
 
-**Understanding target:** Explain the chain from conservation to phase information, from phase information to a coherence lower bound, and from smooth finite packets to matching accuracy. Distinguish initial coherence, dimension, mean energy, and repeated-use depletion. Identify the known asymmetry, programming, recycling, estimation, and finite-reference ingredients, and locate the contribution in the matching active-rank leading law for arbitrary finite mixed competitors.
+**Understanding target:** Explain the chain from conservation to phase information, from phase information to a coherence lower bound, and from smooth finite packets to matching accuracy. Distinguish initial coherence, dimension, mean energy, and repeated-use depletion. Identify the known asymmetry, programming, recycling, estimation, and finite-reference ingredients, and locate the contribution in the sharp active-rank resource laws for arbitrary finite mixed competitors.
 
 **Dependencies and story role:** Integrates [M12](#m12), [M18](#m18) through [M23](#m23), and [M24](#m24) through [M29](#m29). It closes the narrative with the result's global meaning, scope, and relationship to earlier work.
 

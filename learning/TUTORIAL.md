@@ -153,7 +153,9 @@ For a fixed gate and spectrum, a packet of width $`L`$ in each of $`r_U`$ coordi
 
 An untouched spectator level contributes no new active transition. A gate that mixes only the first two levels of $`(0,1,\sqrt2)`$ can therefore use a one-frequency battery while meeting the same accuracy guarantee for arbitrary input coherences with the spectator. The [worked examples](../science/examples.md) and [M13–M18](MILESTONES.md#m13) make these distinctions precise.
 
-## 7. Why another battery cannot improve the leading coefficient
+<a id="7-why-another-battery-cannot-improve-the-leading-coefficient"></a>
+
+## 7. Why the coherence lower bound is sharp
 
 The packet construction is an upper bound: it exhibits one family of admissible controllers. The lower bound must cover every finite battery state and Hamiltonian, including mixed and degenerate alternatives.
 
@@ -167,34 +169,32 @@ U_t=e^{-itH}Ue^{itH}.
 
 A finite collection of these time labels becomes a collection of battery programs. The information recoverable from those programs is at most the battery's entropic coherence. This is a mixed-state statement, obtained by combining the finite-ensemble relative-entropy identity with the Holevo bound.
 
-The gate orbit has $`r_U`$ locally distinguishable phase coordinates. A precise geometric packing, together with known recycling and parallel-estimation results, makes many of its labels decodable from one battery program. Fano's inequality then forces enough information to have been present initially. All programs use actual time translates; the proof does not require independently adjustable phase rotations of the competitor battery.
+The gate orbit has $`r_U`$ locally distinguishable phase coordinates. Place a fine grid in a local patch and choose one actual time translate near each grid point. Use the battery for progressively finer gate estimates. A coarse estimate needs fewer recycled calls, which makes its accuracy guarantee stronger. Keep the finest set of labels compatible with all the coarser estimates.
 
-The [converse](../science/coherence_converse.md) carries out this argument with explicit error budgets. For fixed positive rank and sufficiently small $`\varepsilon`$, it gives
+Even if the finest estimate misses, the correct label is likely to lie within the region identified at a coarser scale. The [converse](../science/coherence_converse.md#6-sharp-resource-bounds) bounds the tail of the scale where the true label is recovered and counts the labels in that region. Together these bounds make the conditional label entropy at most a constant. A uniform grid of order $`\varepsilon^{-r_U/2}`$ labels therefore requires
 
 ```math
 C(\beta,H_B)
-\ge\frac{r_U}{2}\log_2(1/\varepsilon)
--\frac{3r_U}{2}\log_2\log_2(1/\varepsilon)
--O_{H,U}(1).
+\ge\frac{r_U}{2}\log_2(1/\varepsilon)-O_{H,U}(1).
 ```
 
 Since $`C\le\log_2\dim B`$ for every finite battery, this also constrains the total dimension. The known programming, asymmetry, recycling, and estimation ingredients are explicitly credited in the [source bridge](ANCHOR_BRIDGE.md#beyond-the-anchor) and [related work](../references/RELATED_WORK.md). Follow [M19–M23](MILESTONES.md#m19) for this branch of the proof.
 
 ## 8. The combined conclusion and its physical limits
 
-The lower bound and construction have the same leading coefficient. For either accuracy metric, their combination gives
+Combining the lower bound and construction gives both resource scalings for either accuracy metric.
 
 ```math
 C_{\min}^{(e)}(\varepsilon)
 =\frac{r_U}{2}\log_2(1/\varepsilon)
-+O_{H,U}(\log\log(1/\varepsilon)),
++O_{H,U}(1),
 \qquad
 D_{\min}^{(e)}(\varepsilon)
-=\varepsilon^{-r_U/2+o(1)}.
+=\Theta_{H,U}(\varepsilon^{-r_U/2}).
 ```
 
-These are separate resource optimizations, as defined in the [model](../science/model.md#4-exact-statement-of-the-resource-law). The dimension statement fixes a leading exponent and retains a polylogarithmic gap in its explicit bounds. If $`r_U=0`$, the gate commutes with the Hamiltonian and can be implemented exactly with a one-dimensional, zero-coherence battery.
+These are separate resource optimizations, as defined in the [model](../science/model.md#4-exact-statement-of-the-resource-law). If $`r_U=0`$, the gate commutes with the Hamiltonian and can be implemented exactly with a one-dimensional, zero-coherence battery.
 
 The exact Hamiltonian and gate remain fixed before taking the small-error limit. Rational approximants or vanishing gate angles can change the crossover constants, so this asymptotic rank is not a uniform finite-accuracy sensitivity claim. The finite construction also achieves mean energy $`O_{H,U}(\varepsilon^{-1/2})`$; that achieved scaling does not establish an energy optimum or a bound on preparation and interaction time.
 
-The [last three milestones](MILESTONES.md#m28) connect the theorem to these examples, resource distinctions, and its contribution relative to prior work. The [verification suite](../verification/README.md) builds finite global unitaries and compares their channels with an independent overlap formula. Its calculations make the construction inspectable, while the converse and general construction establish the resource law.
+The [last three milestones](MILESTONES.md#m28) connect the theorem to these examples, resource distinctions, and its contribution relative to prior work. The [verification suite](../verification/README.md) builds finite global unitaries and compares their channels with an independent overlap formula. The accompanying converse check illustrates how coarse measurements constrain the decoder when fine estimates are correlated.

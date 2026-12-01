@@ -1,8 +1,8 @@
-# Finite verification of the battery construction
+# Finite verification of quantum control coherence
 
-The script in this directory exercises the [finite battery construction](../science/battery_construction.md) by two independent calculations. It first constructs the full energy-conserving system-battery unitary, including every boundary basis state, and derives its Kraus channel. It separately computes the reduced channel from the sine-packet overlap kernel. Their agreement checks the finite implementation, padding, shift signs, complex conjugations, and treatment of disconnected and degenerate energy sectors.
+The construction verifier exercises the [finite battery construction](../science/battery_construction.md) by two independent calculations. It first constructs the full energy-conserving system-battery unitary, including every boundary basis state, and derives its Kraus channel. It separately computes the reduced channel from the sine-packet overlap kernel. Their agreement checks the finite implementation, padding, shift signs, complex conjugations, and treatment of disconnected and degenerate energy sectors.
 
-The analytical proof establishes the general bounds and asymptotic resource law. These finite calculations do not prove that theorem, optimize over battery designs, or establish an exact worst-case error by sampling.
+A separate [converse verifier](#finite-checks-of-the-coherence-converse) checks the gate-orbit geometry and the inference rule under correlated errors. The analytical proof establishes the general resource bounds. These finite calculations do not prove that theorem, optimize over battery designs, or establish an exact worst-case error by sampling.
 
 ## Run
 
@@ -13,15 +13,16 @@ From the repository root, in a Python environment of your choice:
 ```bash
 python -m pip install -r verification/requirements.txt
 python verification/verify_construction.py
+python verification/verify_converse.py
 ```
 
-The default output is [results.json](results.json). To preserve it while producing another run:
+The construction verifier writes [results.json](results.json). The converse verifier writes [converse_results.json](converse_results.json). To preserve it while producing another run:
 
 ```bash
 python verification/verify_construction.py --output /tmp/coherence-verification.json
 ```
 
-An assertion failure exits unsuccessfully. The output file is replaced only after all checks pass. The seed is fixed at `20261027`. No network access or optional optimization package is needed to run the checks once NumPy is installed.
+An assertion failure exits unsuccessfully. The output file is replaced only after all checks pass. The construction verifier uses a fixed seed of `20261027`. The converse checks enumerate finite grids. No network access or optional optimization package is needed to run the checks once NumPy is installed.
 
 ## Models
 
@@ -102,7 +103,7 @@ d_B&=(L+2K+2)^r,\\
 \end{aligned}
 ```
 
-The reported last-interval slopes illustrate the approach to logarithmic coherence coefficient $`r`$, dimension exponent $`r`$, mean-energy exponent one, and error exponent minus two as functions of packet length. They are observations of this family, not fitted proofs or claims about the exact optimal controller. The theorem converts $`L=O(\varepsilon^{-1/2})`$ into a leading dimension exponent $`r/2`$ in inverse error; its converse retains a polylogarithmic gap.
+The reported last-interval slopes illustrate the approach to logarithmic coherence coefficient $`r`$, dimension exponent $`r`$, mean-energy exponent one, and error exponent minus two as functions of packet length. They are observations of this family, not fitted proofs or claims about the exact optimal controller. The theorem converts $`L=O(\varepsilon^{-1/2})`$ into the dimension upper bound $`O_{H,U}(\varepsilon^{-r/2})`$. The converse supplies the matching lower bound.
 
 ## Recorded result
 
@@ -116,3 +117,16 @@ The committed data records all 24 finite instances passing, with:
 | Maximum explicit-reference fidelity discrepancy | $`2.44\times10^{-15}`$ |
 
 Small last-digit changes are possible across NumPy builds or linear algebra libraries. The output includes the Python and NumPy versions, all model coordinates, per-instance values, the seed, and a statement of the numerical scope.
+
+
+## Finite checks of the coherence converse
+
+The [converse verifier](verify_converse.py) compares Choi overlaps constructed by direct gate conjugation with closed-form expressions for the Hadamard gate, the irrational qutrit Fourier gate, and the Hadamard gate with an inactive qutrit level. It checks the known orbit covariances, local Choi metric bounds, and the candidate counts in balls on three grid sizes for each gate.
+
+It separately enumerates the decoder's joint input and output distribution on six synthetic one- and two-dimensional grids. One corruption event can replace several fine estimates by the same false label. The code checks the conditional tail of the localization scale for every true label and computes the posterior entropy from the resulting probability masses. This check exercises the [multiscale inference](../science/coherence_converse.md#information-and-the-resource-law) with correlated observations. The synthetic distribution models the prefix guarantee and requires no simulation of the imported unitary estimator or of the recycler.
+
+To generate the results without replacing the recorded file, run
+
+```bash
+python verification/verify_converse.py --output /tmp/coherence-converse.json
+```
