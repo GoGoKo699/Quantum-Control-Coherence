@@ -295,7 +295,7 @@ Counting grid points in the coordinate box containing this ball shows that, for 
 Take $`m`$ to be the largest power of two at most $`\varepsilon^{-1/2}/16`$. For sufficiently small $`\varepsilon`$ this gives
 
 ```math
-\frac{\varepsilon^{-1/2}}{32}<m\le\frac{\varepsilon^{-1/2}}{16}.
+\frac{\varepsilon^{-1/2}}{32}\lt m\le\frac{\varepsilon^{-1/2}}{16}.
 ```
 
 Set $`m_j=m2^{-j}`$ for $`0\le j\le J`$, where $`J`$ is the largest integer for which $`m_J\ge m_0`$ with $`m_0`$ from Lemma 4. Thus $`m_J`$ remains bounded by $`2m_0`$ as the tolerance decreases. Let $`X`$ be uniform on the $`M`$ labels and insert a single program $`\beta_{t_X}`$.
@@ -307,7 +307,7 @@ For each label, the marginal of $`(Y_J,\ldots,Y_j)`$ is exactly the experiment t
 Set $`A=\max\{1,\sqrt{K_d}\}`$ and use radii $`w_j=A4^j/m`$. The last radius satisfies $`w_J=Am/m_J^2\ge1`$ for sufficiently small $`\varepsilon`$. At any level $`j`$, Markov's inequality and a union bound give
 
 ```math
-\Pr\left[\exists\,l\ge j:\ d_{\mathrm{Ch}}(Y_l,W_X)>w_l\ \middle|\ X\right]
+\Pr\left[\exists\,l\ge j:\ d_{\mathrm{Ch}}(Y_l,W_X)\gt w_l\ \middle|\ X\right]
 \le \frac12 2^{-j}+\frac{4K_d}{3A^2}4^{-j}.
 ```
 
@@ -320,7 +320,7 @@ Let $`\mathcal S_j`$ contain the labels $`x`$ satisfying $`d_{\mathrm{Ch}}(Y_l,W
 Define $`Q`$ as the smallest index for which $`d_{\mathrm{Ch}}(W_X,W_{\widehat X})\le2w_Q`$. The prefix bound gives
 
 ```math
-\Pr[Q>j]\le \frac12 2^{-j}+\frac{4K_d}{3A^2}4^{-j}.
+\Pr[Q\gt j]\le \frac12 2^{-j}+\frac{4K_d}{3A^2}4^{-j}.
 ```
 
 Thus $`\mathbb E[Q]`$ is bounded by a sum of two convergent geometric series. Comparing its law with the probability distribution $`2^{-(j+1)}`$ on the nonnegative integers gives $`H(Q)\le1+\mathbb E[Q]`$ by nonnegativity of relative entropy. Given $`(\widehat X,Q=j)`$, the local counting bound puts $`X`$ in a set of cardinality at most $`[2+4A4^j/\mu]^r`$. Consequently
