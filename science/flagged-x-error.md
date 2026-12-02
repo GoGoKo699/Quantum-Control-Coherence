@@ -1,6 +1,6 @@
 # Flagged qubit X and the deterministic error scale
 
-The finite sine-battery construction gives half-diamond error $`O(L^{-2})`$ for a deterministic gate. For qubit $`X`$, requiring the **same instrument** to also announce an exact success branch rules out this error scale if the failure probability vanishes. The tradeoff comes from the overlap between the two energy-shifted failure amplitudes. [Deterministic construction](battery_construction.md#6-diamond-distance-from-the-reduced-channel) · [Joint proof and finite certificates, pinned version](https://github.com/GoGoKo699/Heralded-Gate-Battery/blob/3014c4d9c7fb3cdb71803112899ebb53f44e4834/science/qubit-x-tradeoff.md)
+The finite sine-battery construction gives half-diamond error $`O(L^{-2})`$ for a deterministic gate. For qubit $`X`$, requiring the **same instrument** to also announce an exact success branch rules out this error scale if the failure probability vanishes. The tradeoff comes from the overlap between the two energy-shifted failure amplitudes. [Deterministic construction](battery_construction.md#6-diamond-distance-from-the-reduced-channel) · [Joint proof and finite certificates, pinned version](https://github.com/GoGoKo699/Heralded-Gate-Battery/blob/5b6628f0db965c05104c1907e15859259f8b49c0/science/qubit-x-tradeoff.md)
 
 ## One instrument and two accuracy requirements
 
