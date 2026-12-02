@@ -12,6 +12,7 @@ The learning route connects that physical task to the coherence and dimension la
 | How do the prerequisite ideas fit together? | [M01–M12: background/preliminaries](MILESTONES.md#backgroundpreliminaries) | [Watrous bridge](ANCHOR_BRIDGE.md) |
 | How do the proofs establish the optimal law? | [M13–M30: narrative/innovation](MILESTONES.md#narrativeinnovation) | [Model and exact theorem](../science/model.md) and its linked proofs |
 | Which textbook conventions need translation? | [Source bridge](ANCHOR_BRIDGE.md) | [Accuracy and coherence definitions](../science/model.md#2-coherence-and-accuracy) |
+| How does announcing exact success affect the discarded-flag channel? | [Watrous bridge for instruments](ANCHOR_BRIDGE.md#flagged-x) | [Qubit X and the deterministic error scale](../science/flagged-x-error.md) |
 | What can be checked with a finite calculation? | [Verification guide](../verification/README.md) | [Construction results](../verification/results.json) and [converse results](../verification/converse_results.json) |
 
 ## One connected map

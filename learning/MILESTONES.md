@@ -455,6 +455,8 @@ Dependencies below name earlier understanding targets. Each phase ends by assemb
 
 **Source pointers:** [Watrous's completely bounded trace norm and convention bridge](ANCHOR_BRIDGE.md#accuracy-conventions); [construction, Section 6](../science/battery_construction.md#6-diamond-distance-from-the-reduced-channel); [interpretation of the numerical bounds](../verification/README.md#fidelity-and-diamond-quantities).
 
+**Qubit X application:** Use Watrous's instrument convention to identify the map after discarding the flag. Explain how fixing an exact success map changes the overlap from the full shifted packets to the residual failure amplitudes. Follow the Bell test and parity-chain argument to derive the product bound between failure and half-diamond error. [Instrument bridge](ANCHOR_BRIDGE.md#flagged-x) · [Flagged qubit X](../science/flagged-x-error.md)
+
 <a id="m28"></a>
 
 ### M28. Matching the lower and upper resource laws
