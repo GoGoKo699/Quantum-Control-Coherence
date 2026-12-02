@@ -13,6 +13,7 @@ How much initial energy coherence must a finite battery supply to implement a fi
 - [Transition rank](science/transition_rank.md): spectral blocks, integer coordinates on active components, dense real-time orbit, finite projective stabilizer, positive Choi metric, and quantitative packing using actual times.
 - [Coherence converse](science/coherence_converse.md): finite-ensemble Holevo bound, imported recycling and estimation theorems with constants, multiscale prefix estimation, bounded conditional label entropy, and dimension lower bound.
 - [Finite construction](science/battery_construction.md): positive energy lattice, sine packets, all-pair padding, complete and incomplete energy blocks, global unitarity, reference-assisted fidelity, real-kernel diamond estimate, entropy, dimension, and mean energy.
+- [Flagged qubit X](science/flagged-x-error.md): exact success and half-diamond error for one instrument on a resonant ladder, the failure–error product bound, and links to the sharp tradeoff in Heralded-Gate-Battery.
 - [Examples](science/examples.md): qubit and qutrit gates, commensurate versus irrational gaps, spectators, degeneracies, projective phase, small-angle limits, and rational approximants.
 - [Physical interpretation](science/interpretation.md): phase information, initial resource stock, the distinction between dimension and energy, and the order of limits.
 - [Attribution](references/RELATED_WORK.md): closest entropic-coherence comparison and the inherited symmetry, programming, recycling, estimation, and controller constructions.

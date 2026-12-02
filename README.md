@@ -46,6 +46,10 @@ The same three-level gate can require different dimension exponents, while an un
 
 The [worked examples](science/examples.md) also cover degenerate energies, a finite global-phase stabilizer, small-angle gates, and rational approximants. Exact spectral relations determine the asymptotic rank. The constants and crossover scales need not remain uniform as those relations or the gate change.
 
+## Sister project
+
+For qubit $`X`$ on a resonant ladder of $`L`$ levels, a single instrument with an exact success branch of probability $`1-f`$ and half-diamond error $`\delta`$ after discarding the flag must satisfy $`f\delta\ge 1/(4\lceil L/2\rceil^2)`$. Thus the deterministic $`O(L^{-2})`$ error scale requires failure bounded away from zero. [Deterministic-error note](science/flagged-x-error.md) · [Heralded-Gate-Battery](https://github.com/GoGoKo699/Heralded-Gate-Battery)
+
 ## Read the science
 
 Start with the [model and theorem](science/model.md), then follow the proofs or the physical interpretation according to your question.
@@ -56,6 +60,7 @@ Start with the [model and theorem](science/model.md), then follow the proofs or 
 | Why can one time parameter contain several active phases? | [Transition rank and the closed gate orbit](science/transition_rank.md) |
 | Why must every finite mixed battery carry enough coherence? | [Orbit information, recycling, and the converse](science/coherence_converse.md) |
 | How is a finite, globally unitary conserving controller built? | [Energy lattice, boundary completion, and error bounds](science/battery_construction.md) |
+| What changes when the same controller must announce exact success? | [Qubit X with an energy-degenerate flag](science/flagged-x-error.md) |
 | What happens in concrete systems and limiting cases? | [Examples](science/examples.md) |
 | What does the result say about physical resources? | [Interpretation](science/interpretation.md) |
 | Which methods and endpoints come from earlier work? | [Related work and proof dependencies](references/RELATED_WORK.md), [BibTeX](references/references.bib) |

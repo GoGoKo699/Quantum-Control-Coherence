@@ -15,6 +15,7 @@ Use the selected passages when their concepts enter the [30-milestone map](MILES
 | What is a mixed controller, and what does discarding it mean? | [Chapter 2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf), §§2.1.2–2.1.3 | Density operators, partial trace, and purification. |
 | How does a joint interaction define the implemented gate? | Chapter 2, §§2.2.1–2.2.2; Corollary 2.27 | Channels and their Choi, Kraus, and isometric descriptions. |
 | How does an experiment extract a classical label? | Chapter 2, §2.3.1; [Chapter 3](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf), §3.1.1 | Measurement probabilities and state discrimination. |
+| How does a success flag change the channel being compared? | Chapter 2, §2.3.2, Eqs. (2.258)–(2.262) | An instrument specifies a completely positive map for each outcome. Summing them gives the channel with the flag discarded. |
 | How close are the actual and ideal outputs? | Chapter 3, Definition 3.11; §3.2.2, Theorem 3.22; §3.2.3, Theorem 3.33 | Fidelity, its purification interpretation, and its relation to trace norm. |
 | Why test the gate on entangled inputs? | Chapter 3, §§3.3.2–3.3.3; Definition 3.43 and Theorems 3.46, 3.51 | The completely bounded trace norm, sufficient reference dimension, and pure-input optimization. |
 | How are uncertainty and distinguishability quantified? | [Chapter 5](https://cs.uwaterloo.ca/~watrous/TQI/TQI.5.pdf), §§5.1.1–5.1.2; §5.2.1, Definitions 5.17–5.18; §5.2.2, Proposition 5.22; §5.2.3, Theorem 5.35 | Classical entropy, quantum entropy, relative entropy, nonnegativity, and data processing. |
@@ -116,6 +117,14 @@ d_{\mathrm{Ch}}(U,W)
 ```
 
 This uses one particular entangled input. It is not a replacement for the worst-case channel error. It provides a convenient metric on unitary channels, insensitive to global phase, for the [orbit geometry](../science/transition_rank.md) and the [estimation step](../science/coherence_converse.md#lemma-4-parallel-unitary-estimation).
+
+<a id="flagged-x"></a>
+
+### An exact success branch and the discarded-flag channel
+
+In Watrous's instrument convention, each outcome has a completely positive map. Its output trace gives the outcome probability. With an exact qubit flip on success, the success map equals $`(1-f)\mathcal X`$, so the normalized success Choi output for $`f<1`$ is pure. The unconditioned channel is the sum of the outcome maps. Its half-diamond comparison includes the failure output. [Watrous, §2.3.2](https://cs.uwaterloo.ca/~watrous/TQI/TQI.2.pdf)
+
+Apply the projector onto the ideal flipped Bell state to the unconditioned output. Its rejection probability lower-bounds the half-diamond error by the state discrimination criterion in §3.1.1. If composition with the ideal flip leaves a Pauli channel, the Bell outcomes separate the four Pauli terms and the triangle inequality gives the matching upper bound. The [finite ladder calculation](../science/flagged-x-error.md) applies this argument to energy-resolved failure amplitudes. Use the full shifted overlaps from [M27](MILESTONES.md#m27) as the starting point, then subtract the common success probability at each output energy before estimating the failure overlap.
 
 <a id="entropy-and-information"></a>
 
